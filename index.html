@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nfiop · NAND Flash I/O Platform</title>
+<meta name="description" content="nfiop is a research project on NAND flash chips: documentation, utilities and methods for handling them, and experiments across the whole stack, from chip sockets to kernel modules.">
+<meta property="og:title" content="nfiop · NAND Flash I/O Platform">
+<meta property="og:description" content="A research project on NAND flash chips, from the pins up: sockets, USB controllers, kernel modules, utilities and a NAND flash parts database.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./" aria-label="nfiop home">
+      <img src="favicon.svg" alt="" width="22" height="22">
+      <span>nfiop</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#goals">Goals</a>
+      <a href="#stack">Projects</a>
+      <a href="#nanddb">Database</a>
+      <a href="#plan">Plan</a>
+      <a href="#about">About</a>
+      <a class="gh" href="https://github.com/nfiop">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">NAND Flash I/O Platform</p>
+      <h1>Exploring NAND flash, from the pins up.</h1>
+      <p class="lede">nfiop is a research project on NAND flash chips. It builds documentation,
+        utilities and methods for handling them, and experiments across the whole stack:
+        chip sockets, USB controllers, Linux kernel modules and FPGA gateware.</p>
+      <p class="quote">“There's nothing out of the scope: if it's related to NAND flashes,
+        it's probably something interesting enough to experiment on.”</p>
+      <div class="cta">
+        <a class="btn primary" href="#stack">See the projects</a>
+        <a class="btn" href="https://nfiop.github.io/nanddb/">NAND flash database <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="hero-chip">
+      <svg class="chip" viewBox="0 0 524 280" role="img" aria-labelledby="chip-title">
+      <title id="chip-title">A TSOP48 NAND flash chip, top view, with the x8 pinout: R/B#, RE#, CE#, CLE, ALE, WE#, WP#, I/O0 to I/O7, VCC and VSS</title>
+      <rect class="pin" x="62.0" y="22.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="32.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="42.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="52.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="62.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="72.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="62.0" y="82.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="87.8" text-anchor="end">R/B#</text>
+      <rect class="pin on" x="62.0" y="92.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="97.8" text-anchor="end">RE#</text>
+      <rect class="pin on" x="62.0" y="102.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="107.8" text-anchor="end">CE#</text>
+      <rect class="pin" x="62.0" y="112.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="122.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="62.0" y="132.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="137.8" text-anchor="end">VCC</text>
+      <rect class="pin on" x="62.0" y="142.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="147.8" text-anchor="end">VSS</text>
+      <rect class="pin" x="62.0" y="152.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="162.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="62.0" y="172.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="177.8" text-anchor="end">CLE</text>
+      <rect class="pin on" x="62.0" y="182.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="187.8" text-anchor="end">ALE</text>
+      <rect class="pin on" x="62.0" y="192.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="197.8" text-anchor="end">WE#</text>
+      <rect class="pin on" x="62.0" y="202.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="56.0" y="207.8" text-anchor="end">WP#</text>
+      <rect class="pin" x="62.0" y="212.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="222.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="232.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="242.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="62.0" y="252.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="252.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="242.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="232.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="222.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="446.0" y="212.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="217.8">I/O0</text>
+      <rect class="pin on" x="446.0" y="202.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="207.8">I/O1</text>
+      <rect class="pin on" x="446.0" y="192.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="197.8">I/O2</text>
+      <rect class="pin on" x="446.0" y="182.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="187.8">I/O3</text>
+      <rect class="pin" x="446.0" y="172.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="162.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="152.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="446.0" y="142.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="147.8">VSS</text>
+      <rect class="pin on" x="446.0" y="132.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="137.8">VCC</text>
+      <rect class="pin" x="446.0" y="122.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="112.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="102.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin on" x="446.0" y="92.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="97.8">I/O4</text>
+      <rect class="pin on" x="446.0" y="82.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="87.8">I/O5</text>
+      <rect class="pin on" x="446.0" y="72.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="77.8">I/O6</text>
+      <rect class="pin on" x="446.0" y="62.8" width="16.0" height="4.4" rx="1"/>
+      <text class="pl" x="468.0" y="67.8">I/O7</text>
+      <rect class="pin" x="446.0" y="52.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="42.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="32.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="pin" x="446.0" y="22.8" width="16.0" height="4.4" rx="1"/>
+      <rect class="body" x="78.0" y="20" width="368" height="240" rx="6"/>
+      <circle class="dot" cx="100.0" cy="42" r="7"/>
+      <text class="mark" x="262" y="146" text-anchor="middle">nfiop</text>
+      <text class="sub" x="262" y="174" text-anchor="middle">NAND FLASH I/O PLATFORM</text>
+      <text class="sub dim" x="428" y="244" text-anchor="end">TSOP48</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="goals" class="band">
+  <div class="wrap">
+    <h2>What it's for</h2>
+    <p class="intro">Programmers can read and write NAND flash chips, but leave the hard
+      part to you: the ECC, the data layout, the errors. nfiop aims to handle all of it,
+      in the open.</p>
+    <ul class="goals">
+      <li><h3>Extract data</h3><p>Read data from many kinds of flash chips, taking into
+        account the many ECC schemes and data layouts they may use.</p></li>
+      <li><h3>Clone chips</h3><p>Copy the data of one chip to another of the same model.</p></li>
+      <li><h3>Experiment with ECC and layouts</h3><p>Try ECC algorithms and in-page data
+        layouts on real chips.</p></li>
+      <li><h3>Integrate within the MTD stack</h3><p>Put a proxy MTD device on top of a raw
+        NAND device, so ECC and data layout are handled in userspace, on real chips or Linux
+        <code>nandsim</code>.</p></li>
+      <li><h3>Emulate a chip</h3><p>Stand in for a NAND flash chip you don't have, on
+        inexpensive hardware.</p></li>
+      <li><h3>An open flash translation layer</h3><p>Build fast, reliable USB storage on raw
+        NAND, from open-source parts as far as possible.</p></li>
+    </ul>
+
+    <div class="mtd" id="mtd">
+      <div class="mtd-text">
+        <h3>Inside the MTD stack</h3>
+        <p>Linux reaches a raw NAND chip through an MTD device: the NAND controller's
+          driver, or <code>nandsim</code> for a simulated chip.</p>
+        <p><a href="https://github.com/nfiop/ufedm"><code>ufedm</code></a>, a kernel module,
+          registers a new MTD device on top of that raw one. The new device is a proxy:
+          whatever uses it has its reads, writes and erases pass through <code>ufedm</code>.</p>
+        <p><code>ufedm</code> also registers a character device. A userspace program opens it
+          and handles the I/O requests, so the ECC and the data layout are done outside the
+          kernel, where they are easy to change and experiment with.</p>
+        <p class="muted-note">Planned: a passthrough mode that skips userspace, for tests,
+          and a cache mode that keeps a RAM-backed copy for fast reads.</p>
+      </div>
+      <figure class="mtd-fig" aria-label="How ufedm sits in the MTD stack">
+        <div class="box b-users"><span class="where">kernel or userspace</span>UBI, filesystems, MTD tools<small>anything that uses an MTD device</small></div>
+        <div class="down b-a1">reads, writes, erases</div>
+        <div class="box b-proxy"><span class="where">kernel · ufedm</span>Proxy MTD device<small>registered on top of the raw device</small></div>
+        <div class="side"><span>character device</span></div>
+        <div class="box b-handler"><span class="where">userspace</span>Request handler<small>ECC and data layout, such as <code>ufedmd</code></small></div>
+        <div class="down b-a2"></div>
+        <div class="box b-raw"><span class="where">kernel</span>Raw MTD device<small>NAND controller driver, or <code>nandsim</code></small></div>
+        <div class="down b-a3"></div>
+        <div class="box b-chip"><span class="where">hardware</span>NAND flash chip</div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>The projects, layer by layer</h2>
+    <p class="intro">Each repository covers one layer between the chip and the person
+      using it. Documentation and the parts database serve them all.</p>
+
+    <div class="stack">
+      <div class="layers">
+        <div class="layer">
+          <div class="layer-name"><span class="n">04</span><h3>Applications</h3><p>Working with chips from the desktop</p></div>
+          <div class="repos">
+            <a class="repo" href="https://github.com/nfiop/ImNAND"><span class="rn">ImNAND</span><span class="rd">A cross-platform NAND flash memory programming and configuration utility.</span><span class="rl">C++</span></a>
+            <a class="repo" href="https://github.com/nfiop/ufedm-server"><span class="rn">ufedm-server</span><span class="rd">A cross-platform server for ImNAND.</span><span class="rl">C · Linux, Windows</span></a>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="layer-name"><span class="n">03</span><h3>Userspace</h3><p>ECC and data layout, outside the kernel</p></div>
+          <div class="repos">
+            <a class="repo" href="https://github.com/nfiop/ufedmd"><span class="rn">ufedmd</span><span class="rd">Userspace flash ECC and data management daemon.</span><span class="rl">C</span></a>
+            <a class="repo" href="https://github.com/nfiop/libufedm-dev"><span class="rn">libufedm-dev</span><span class="rd">A cross-platform library that abstracts platform-specific functionality for the ufedm userspace tools.</span><span class="rl">C</span></a>
+            <a class="repo" href="https://github.com/nfiop/os-lock"><span class="rn">os-lock</span><span class="rd">A small cross-platform file locking library.</span><span class="rl">C</span></a>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="layer-name"><span class="n">02</span><h3>Linux kernel</h3><p>NAND chips in the MTD subsystem</p></div>
+          <div class="repos">
+            <a class="repo" href="https://github.com/nfiop/ufedm"><span class="rn">ufedm</span><span class="rd">A Linux kernel module that hands NAND flash ECC and data layout to userspace.</span><span class="rl">C</span></a>
+            <a class="repo" href="https://github.com/nfiop/mtdpartikr"><span class="rn">mtdpartikr</span><span class="rd">MTD partitioning at kernel runtime.</span><span class="rl">C</span></a>
+          </div>
+        </div>
+        <div class="layer">
+          <div class="layer-name"><span class="n">01</span><h3>Hardware</h3><p>Sockets, controllers and boards</p></div>
+          <div class="repos">
+            <a class="repo" href="https://github.com/nfiop/usbnfc"><span class="rn">usbnfc</span><span class="rd">Custom-made USB NAND flash controllers.</span><span class="rl">C · STM32, RP2040</span></a>
+            <a class="repo" href="https://github.com/nfiop/tsop48-nand-socket"><span class="rn">tsop48-nand-socket</span><span class="rd">An enhanced TSOP48-I NAND flash chip socket.</span><span class="rl">Hardware</span></a>
+            <a class="repo" href="https://github.com/nfiop/olimex-a20-buildroot"><span class="rn">olimex-a20-buildroot</span><span class="rd">A Buildroot environment for Olimex A20 LIME2 boards with a NAND flash chip.</span><span class="rl">Buildroot</span></a>
+          </div>
+        </div>
+      </div>
+      <aside class="rail" aria-label="Across the stack">
+        <p class="rail-title">Across the stack</p>
+        <a class="repo" href="https://github.com/nfiop/docs"><span class="rn">docs</span><span class="rd">Motivation, manual guides and the technical side of each component.</span><span class="rl">CC BY 4.0</span></a>
+        <a class="repo" href="https://github.com/nfiop/nanddb"><span class="rn">nanddb</span><span class="rd">A full-fledged NAND flash IC database.</span><span class="rl">Python · data</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="nanddb" class="feature">
+  <div class="wrap feature-in">
+    <div>
+      <p class="eyebrow">nanddb</p>
+      <h2>The NAND flash parts database</h2>
+      <p>Over 1,100 raw NAND flash parts, parallel and SPI, from 22 vendors. Each part has
+        its geometry, ID bytes, voltages, timings and package, and every value is traced to
+        the datasheet page or vendor source it came from.</p>
+      <p>Download it as CSV, JSON or CBOR. Use it to configure Linux's <code>nandsim</code>
+        for a real part, or check which SPI NAND chips Linux doesn't support yet.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://nfiop.github.io/nanddb/">Browse the parts</a>
+        <a class="btn" href="https://github.com/nfiop/nanddb">Source and downloads</a>
+      </div>
+    </div>
+    <dl class="figures">
+      <div><dt>Parts</dt><dd>1,100+</dd></div>
+      <div><dt>Vendors</dt><dd>22</dd></div>
+      <div><dt>Interfaces</dt><dd class="small">Parallel, SPI</dd></div>
+      <div><dt>Formats</dt><dd class="small">CSV, JSON, CBOR</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <h2>The plan</h2>
+    <p class="intro">Four stages, from a proof of concept to an open-source flash
+      translation layer. The order may change along the way.</p>
+    <ol class="stages">
+      <li>
+        <span class="n">1</span>
+        <h3>Proof of concept</h3>
+        <ul>
+          <li>Raw NAND initialization and I/O on an Olimex A20 board</li>
+          <li>The <code>ufedm</code> kernel module: on <code>nandsim</code> first, then on real chips, with passthrough and cache modes</li>
+          <li>Soldering and testing the TSOP48 socket</li>
+        </ul>
+      </li>
+      <li>
+        <span class="n">2</span>
+        <h3>Advanced adapters</h3>
+        <ul>
+          <li><code>usbnfc</code>: a USB-to-NAND controller that appears in Linux as an MTD device</li>
+          <li>Networked programmers</li>
+          <li>Support for x8 and x16 chips, separate VccQ, more packages, and SPI NAND</li>
+          <li>A cross-platform GUI for editing chips directly, scriptable and reachable over TCP/IP</li>
+        </ul>
+      </li>
+      <li>
+        <span class="n">3</span>
+        <h3>NAND flash chip emulation</h3>
+        <ul>
+          <li>Gateware and firmware that emulate a chip, with adjustable page geometry, on-chip ECC, data layout, bus width and supply voltages</li>
+        </ul>
+      </li>
+      <li>
+        <span class="n">4</span>
+        <h3>An open flash translation layer</h3>
+        <ul>
+          <li>A USB drive on raw NAND flash, parallel or SPI, built on a microcontroller or FPGA</li>
+          <li>A USB-to-eMMC variant, as a reference for endurance and performance</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap about">
+    <div>
+      <h2>About the project</h2>
+      <p>nfiop is built out of curiosity about NAND flash. No one funds it, and it is a
+        research project, not a production-ready product: the aim is to learn and to
+        build what is possible.</p>
+      <p>It is developed by one person, so patches probably won't be accepted for now.
+        Suggestions are always welcome: open an issue in the repository it's about.</p>
+    </div>
+    <ul class="links">
+      <li><a href="https://github.com/nfiop/docs/blob/HEAD/Purpose.md">Why this project exists <span aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/nfiop/docs/blob/HEAD/Development.md">The development stages <span aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/nfiop/docs">The documentation <span aria-hidden="true">→</span></a></li>
+      <li><a href="https://github.com/nfiop">All repositories on GitHub <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span><strong>nfiop</strong> · NAND Flash I/O Platform</span>
+    <span><a href="https://github.com/nfiop">github.com/nfiop</a> · <a href="https://nfiop.github.io/nanddb/">nanddb</a></span>
+  </div>
+</footer>
+</body>
+</html>
