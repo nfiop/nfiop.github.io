@@ -231,10 +231,20 @@
       <p class="eyebrow">nanddb</p>
       <h2>The NAND flash parts database</h2>
       <p>Over 1,100 raw NAND flash parts, parallel and SPI, from 22 vendors. Each part has
-        its geometry, ID bytes, voltages, timings and package, and every value is traced to
-        the datasheet page or vendor source it came from.</p>
-      <p>Download it as CSV, JSON or CBOR. Use it to configure Linux's <code>nandsim</code>
-        for a real part, or check which SPI NAND chips Linux doesn't support yet.</p>
+        its geometry, ID bytes, voltages, timings, ECC requirement, endurance and package,
+        and every value is traced to the datasheet page or vendor source it came from.</p>
+      <ul class="feature-list">
+        <li><strong>Identify a chip.</strong> Paste the bytes a READ ID returns, and see the
+          parts with that ID and whether Linux supports them.
+          <a href="https://nfiop.github.io/nanddb/?id_lookup=EF%20AA%2021">Try <code>EF AA 21</code></a></li>
+        <li><strong>Linux support, checked weekly.</strong> Reports compare the database with
+          Linux's <a href="https://nfiop.github.io/nanddb/linux-spi-nand.html">SPI NAND drivers</a>
+          and its <a href="https://nfiop.github.io/nanddb/linux-parallel-nand.html">parallel NAND ID table</a>,
+          with <a href="https://nfiop.github.io/nanddb/linux-spi-nand-drafts.html">draft driver entries</a>
+          for the SPI chips Linux is missing.</li>
+        <li><strong>Use the data.</strong> Download it as CSV, JSON or CBOR, or configure
+          Linux's <code>nandsim</code> for a real part.</li>
+      </ul>
       <div class="cta">
         <a class="btn primary" href="https://nfiop.github.io/nanddb/">Browse the parts</a>
         <a class="btn" href="https://github.com/nfiop/nanddb">Source and downloads</a>
@@ -243,8 +253,8 @@
     <dl class="figures">
       <div><dt>Parts</dt><dd>1,100+</dd></div>
       <div><dt>Vendors</dt><dd>22</dd></div>
-      <div><dt>Interfaces</dt><dd class="small">Parallel, SPI</dd></div>
       <div><dt>Formats</dt><dd class="small">CSV, JSON, CBOR</dd></div>
+      <div><dt>Linux check</dt><dd class="small">Weekly</dd></div>
     </dl>
   </div>
 </section>
