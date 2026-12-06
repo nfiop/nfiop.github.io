@@ -5,9 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>nfiop · NAND Flash I/O Platform</title>
 <meta name="description" content="nfiop is a research project on NAND flash chips: documentation, utilities and methods for handling them, and experiments across the whole stack, from chip sockets to kernel modules.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="nfiop">
+<meta name="theme-color" content="#1f6f5c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nfiop.github.io/">
+
+<!-- Link previews (Open Graph, X/Twitter) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="nfiop">
+<meta property="og:url" content="https://nfiop.github.io/">
 <meta property="og:title" content="nfiop · NAND Flash I/O Platform">
 <meta property="og:description" content="A research project on NAND flash chips, from the pins up: sockets, USB controllers, kernel modules, utilities and a NAND flash parts database.">
+<meta property="og:image" content="https://nfiop.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nfiop, NAND Flash I/O Platform: exploring NAND flash, from the pins up. A TSOP48 NAND flash chip.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nfiop · NAND Flash I/O Platform">
+<meta name="twitter:description" content="A research project on NAND flash chips, from the pins up: sockets, USB controllers, kernel modules, utilities and a NAND flash parts database.">
+<meta name="twitter:image" content="https://nfiop.github.io/og-image.png">
+<meta name="twitter:image:alt" content="nfiop, NAND Flash I/O Platform: exploring NAND flash, from the pins up. A TSOP48 NAND flash chip.">
+
+<!-- Structured data for search engines -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://nfiop.github.io/#organization",
+      "name": "nfiop",
+      "alternateName": "NAND Flash I/O Platform",
+      "description": "A research project on NAND flash chips: documentation, utilities and methods for handling them, and experiments across the whole stack.",
+      "url": "https://nfiop.github.io/",
+      "logo": "https://nfiop.github.io/apple-touch-icon.png",
+      "sameAs": ["https://github.com/nfiop"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nfiop.github.io/#website",
+      "name": "nfiop · NAND Flash I/O Platform",
+      "url": "https://nfiop.github.io/",
+      "inLanguage": "en",
+      "publisher": {"@id": "https://nfiop.github.io/#organization"}
+    },
+    {
+      "@type": "Dataset",
+      "name": "nanddb: NAND flash parts database",
+      "description": "Raw NAND flash parts, parallel and SPI, from 22 vendors: geometry, ID bytes, voltages, timings, ECC requirement, endurance and package, every value traced to its datasheet or vendor source.",
+      "url": "https://nfiop.github.io/nanddb/",
+      "sameAs": "https://github.com/nfiop/nanddb",
+      "creator": {"@id": "https://nfiop.github.io/#organization"},
+      "license": "https://github.com/nfiop/nanddb/blob/master/LICENSE.md",
+      "isAccessibleForFree": true,
+      "keywords": ["NAND flash", "SPI NAND", "ONFI", "NAND ID", "datasheet", "Linux MTD"],
+      "distribution": [
+        {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://nfiop.github.io/nanddb/database.csv"},
+        {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://nfiop.github.io/nanddb/database.json"},
+        {"@type": "DataDownload", "encodingFormat": "application/cbor", "contentUrl": "https://nfiop.github.io/nanddb/database.cborbin"}
+      ]
+    }
+  ]
+}
+</script>
+
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>

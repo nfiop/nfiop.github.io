@@ -1,0 +1,5 @@
+# nfiop.github.io: the nfiop website and the NAND flash parts database (/nanddb/).
+User-agent: *
+Allow: /
+
+Sitemap: https://nfiop.github.io/sitemap.xml
